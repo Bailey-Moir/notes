@@ -27,7 +27,7 @@
     {% if backlinks %}
     <ul>
         {% for b in backlinks %}
-        <li><a class="note" href="{{ root }}{{ b.url }}">{{ b.title }}</a></li>
+        <li><a class="note" href="{{ root }}{{ b.link }}">{{ b.title }}</a></li>
         {% endfor %}
     </ul>
     {% endif %}

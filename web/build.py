@@ -51,6 +51,7 @@ class Note:
             w.capitalize()
             for w in path.stem.split("-"))  # e.g. split-epic-x -> SplitEpicX
         self.url = path.relative_to(VAULT).with_suffix(".html").as_posix()
+        self.link = self.url.removesuffix(".html")
         self.crumbs = [
             c.strip()
             for c in re.split(r"\$\s*>\s*\$", self.command("breadcrumb"))
@@ -326,7 +327,7 @@ def link(site, note, root):
             note.problems.append(f"no label '{label}' in {other.path.name}")
         if other is not note:
             other.backlinks.add(note)
-        a["href"] = root_url + other.url + (f"#{ident}" if ident else "")
+        a["href"] = root_url + other.link + (f"#{ident}" if ident else "")
         a["class"] = "note"
         if kind == "noteref":
             a.string = number
@@ -448,7 +449,7 @@ class Site:
         lines = ["% Written by the site build. Changes here are overwritten."]
         for note in self.notes:
             for label, (html_id, number) in note.labels.items():
-                address = quote(note.url)
+                address = quote(note.link)
                 if html_id:
                     address = address + "#" + html_id
                 # A bare % or # would confuse TeX.
@@ -499,6 +500,13 @@ def serve(port):
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
+
+        def translate_path(self, path):
+            """Find the file for an address: /topology/interiors is interiors.html."""
+            file = super().translate_path(path)
+            if not os.path.exists(file) and os.path.exists(file + ".html"):
+                return file + ".html"
+            return file
 
         def end_headers(self):
             self.send_header("Cache-Control", "no-store")
