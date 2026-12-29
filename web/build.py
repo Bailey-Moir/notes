@@ -29,10 +29,10 @@ SKIP_DIRS = {"build", "web"}
 SIZES = {
     "small": .9,
     "normalsize": 1,
-    "large": 1.2,
-    "Large": 1.44,
-    "LARGE": 1.728,
-    "huge": 2.07
+    "large": 2,
+    "Large": 2.5,
+    "LARGE": 2.8,
+    "huge": 3,
 }
 TIKZCD = r"\\begin\{tikzcd\}.*?\\end\{tikzcd\}"
 # A displayed formula holding nothing but one diagram (and perhaps a full stop).
