@@ -3,7 +3,7 @@
 \ProvidesClass{atomic}
 \LoadClass{article} 
 
-\newcommand{\siteurl}{http://localhost:8000}
+\newcommand{\siteurl}{https://notes.charps.net}
 
 \RequirePackage{tikz-cd}
 \RequirePackage{mathrsfs}
