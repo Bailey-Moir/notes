@@ -3,7 +3,7 @@
 \ProvidesClass{atomic}
 \LoadClass{article} 
 
-\newcommand{\pwd}{/home/charps/Documents/vaults/texvault}
+\newcommand{\siteurl}{http://localhost:8000}
 
 \RequirePackage{tikz-cd}
 \RequirePackage{mathrsfs}
@@ -14,31 +14,47 @@
 \RequirePackage{amsthm}
 
 % Theorem environments and maths macros, shared with the website.
-\input{\pwd/notation.tex}
+\input{notation.tex}
 
 \RequirePackage{hyperref}
-\RequirePackage{xr-hyper} 
 \RequirePackage[capitalize,nameinlink,noabbrev]{cleveref}
 \hypersetup{
     colorlinks = true,
-    citecolor = cyan
+    citecolor = cyan,
+    urlcolor = red
 }
 
-\RequirePackage{import}
-\ifx\HCode\UnDeFiNeD
-    \import{\pwd}{index.tex}
-\fi
-
-
 \RequirePackage{slashed}
-\usepackage{catchfilebetweentags}
 
 \RequirePackage{geometry}
 \RequirePackage{graphicx}
-\graphicspath{{\pwd/content/resources}}
+\graphicspath{{content/resources/}}
 
-\newcommand{\ex}[3][note]{\hyperref[#2-#1]{#3}}
-\newcommand{\exref}[2][note]{\ref{#2-#1}}
+% Links to other notes open the website. The site build writes web/note-links.sty,
+% with one line for each \label in each note:
+%   \notelink{Exteriors}{complement}{topology/.../exteriors.html\#Thmtheorem1}{1}
+\makeatletter
+\newcommand{\notelink}[4]{%
+    \@namedef{address of #1/#2}{\siteurl/#3}%
+    \@namedef{number of #1/#2}{#4}%
+}
+\InputIfFileExists{web/note-links.sty}{}{%
+    \ClassWarning{atomic}{No web/note-links.sty, so links to notes are plain text. Build the site first}%
+}
+
+% \ex[label]{Note}{text} is a link, or just the text if that note is not written yet.
+\newcommand{\ex}[3][note]{%
+    \@ifundefined{address of \zap@space#2 \@empty/#1}%
+        {#3}%
+        {\href{\@nameuse{address of \zap@space#2 \@empty/#1}}{#3}}%
+}
+% \exref[label]{Note} is the number of that theorem, as a link.
+\newcommand{\exref}[2][note]{%
+    \@ifundefined{number of \zap@space#2 \@empty/#1}%
+        {??}%
+        {\ex[#1]{#2}{\@nameuse{number of \zap@space#2 \@empty/#1}}}%
+}
+\makeatother
 
 \makeatletter
 \newcommand\currentdoc[1]{\edef\@currentlabel{#1}\label{#1}}

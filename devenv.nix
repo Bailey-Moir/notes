@@ -19,6 +19,16 @@
       "xkeyval"
       "etoolbox"
       "tools"
+
+      # Needed for the PDFs
+      "parskip"
+      "cleveref"
+      "import"
+      "titling"
+      "carlisle" # slashed.sty
+      "catchfile"
+      "catchfilebetweentags"
+      "cm-super" # fonts, including list bullets
     ];
   };
 

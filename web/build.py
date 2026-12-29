@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
@@ -69,9 +69,10 @@ def digest(*parts):
     return hashlib.sha256("\0".join(map(str, parts)).encode()).hexdigest()[:16]
 
 
-def run(cmd, cwd):
+def run(cmd, cwd, env=None):
     return subprocess.run(cmd,
                           cwd=cwd,
+                          env=env,
                           stdin=subprocess.DEVNULL,
                           capture_output=True,
                           text=True,
@@ -151,7 +152,7 @@ def diagram_html(note, ident):
     return '<span class="diagram">' + head + ' role="img" aria-label="Commutative diagram">' + rest + "</span>"
 
 
-# ---------------------------------------------------------------- LaTeXML
+# ---------------------------------------------------------------- LaTeXML & PDFLaTeX
 
 
 def latexml(note):
@@ -165,8 +166,7 @@ def latexml(note):
         work.mkdir(parents=True)
         (work / note.path.name).write_text(source)
         paths = [
-            f"--path={p}"
-            for p in (WEB, VAULT, note.path.parent, VAULT / "res")
+            f"--path={p}" for p in (WEB, VAULT, note.path.parent)
             if p.is_dir()
         ]
         # generate
@@ -200,6 +200,35 @@ def latexml(note):
                 tag.itertext()) if tag is not None else "")
 
     note.body = BeautifulSoup(page.read_text(), "html5lib").find("article")
+
+
+def pdflatex(note):
+    note.pdf_work = work = CACHE / "pdfs" / digest(
+        note.url, note.src, (VAULT / "atomic.cls").read_text(),
+        (VAULT / "notation.tex").read_text(), shutil.which("pdflatex"))
+    page, log = work / "note.pdf", work / "note.log"
+    if not page.exists():
+        shutil.rmtree(work, ignore_errors=True)
+        work.mkdir(parents=True)
+        (work / note.path.name).write_text(note.src)
+        folders = [str(p) for p in (VAULT, note.path.parent, "")]
+        # generate
+        for _ in range(2):  # first build, then references
+            run([
+                "pdflatex", "-interaction=nonstopmode", "-jobname=note",
+                note.path.name
+            ], work, {
+                **os.environ, "TEXINPUTS": ":".join(folders)
+            })
+    lines = log.read_text(
+        errors="replace").splitlines() if log.exists() else []
+    note.problems += [
+        l for l in lines if re.match(r"(Error|Fatal):|Warning:missing_file", l)
+    ]
+
+    if not page.exists():
+        note.problems.append("PDFLaTeX produced no page: " +
+                             " / ".join(lines[1:3]))
 
 
 # ---------------------------------------------------------------- tidy and link
@@ -341,6 +370,8 @@ class Site:
     def build(self, live=False):
         with ThreadPoolExecutor(os.cpu_count()) as pool:
             list(pool.map(latexml, self.notes))
+            self.write_pdf_links()
+            list(pool.map(pdflatex, self.notes))
             codes = {
                 code
                 for n in self.notes
@@ -390,6 +421,11 @@ class Site:
                   footnotes=[(m, c.decode_contents().strip())
                              for m, c in n.footnotes],
                   backlinks=sorted(n.backlinks, key=lambda b: b.title))
+
+            pdf = n.pdf_work / "note.pdf"
+            if pdf.exists():
+                copy(pdf, (OUT / n.url).parent / f"{n.path.stem}.pdf")
+
             for image in n.work.glob("*"):
                 if image.suffix in {".png", ".jpg", ".jpeg", ".gif", ".svg"}:
                     copy(image,
@@ -406,6 +442,22 @@ class Site:
         for old in OUT.rglob("*"):  # pages whose note was renamed or removed
             if old.is_file() and old not in written:
                 old.unlink()
+
+    def write_pdf_links(self):
+        """Tell atomic.cls the web address and printed number of every label."""
+        lines = ["% Written by the site build. Changes here are overwritten."]
+        for note in self.notes:
+            for label, (html_id, number) in note.labels.items():
+                address = quote(note.url)
+                if html_id:
+                    address = address + "#" + html_id
+                # A bare % or # would confuse TeX.
+                address = address.replace("%", r"\%").replace("#", r"\#")
+                if label == "note":
+                    number = ""
+                lines.append(r"\notelink{%s}{%s}{%s}{%s}" %
+                             (note.key, label, address, number))
+        (WEB / "note-links.sty").write_text("\n".join(lines) + "\n")
 
     def report(self):
         for n in self.notes:

@@ -10,21 +10,21 @@
 <body{% if live %} data-live{% endif %}>
 {% macro branch(node) %}
 <ul>
-  {% for n in node.notes %}
-  <li><a href="{{ root }}{{ n.url }}"{% if n.url == url %} aria-current="page"{% endif %}>{{ n.title }}</a></li>
-  {% endfor %}
-  {% for name, sub in node.groups.items() %}
-  <li class="group"><details open><summary>{{ name }}</summary>{{ branch(sub) }}</details></li>
-  {% endfor %}
+    {% for n in node.notes %}
+    <li><a href="{{ root }}{{ n.url }}"{% if n.url == url %} aria-current="page"{% endif %}>{{ n.title }}</a></li>
+    {% endfor %}
+    {% for name, sub in node.groups.items() %}
+    <li class="group"><details open><summary>{{ name }}</summary>{{ branch(sub) }}</details></li>
+    {% endfor %}
 </ul>
 {% endmacro %}
 <nav class="sidebar" aria-label="Notes">
-  <a class="home" href="{{ root }}index.html">{{ site_title }}</a>
-  <details class="menu" open>
-    <summary>All notes</summary>
-    <input type="search" id="filter" placeholder="Filter notes" aria-label="Filter notes">
-    {{ branch(tree) }}
-  </details>
+    <a class="home" href="{{ root }}index.html">{{ site_title }}</a>
+    <details class="menu" open>
+        <summary>All notes</summary>
+        <input type="search" id="filter" placeholder="Filter notes" aria-label="Filter notes">
+        {{ branch(tree) }}
+    </details>
 </nav>
 <div>
 <main>

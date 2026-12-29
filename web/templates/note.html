@@ -2,27 +2,34 @@
 {% block title %}{{ note.title }} · {{ site_title }}{% endblock %}
 {% block main %}
 <article>
-  <p class="crumbs">{{ note.crumbs | join(" / ") }}</p>
-  <h1>{{ note.title_html | safe }}</h1>
-  <div class="body">
-  {{ body | safe }}
-  </div>
-  {% if footnotes %}
-  <ol class="footnotes">
-    {% for mark, text in footnotes %}
-    <li id="fn{{ mark }}" value="{{ mark }}">{{ text | safe }}</li>
-    {% endfor %}
-  </ol>
-  {% endif %}
+    <p class="crumbs">{{ note.crumbs | join(" / ") }}</p>
+    <h1>{{ note.title_html | safe }}</h1>
+    <div class="body">
+    {{ body | safe }}
+    </div>
+    {% if footnotes %}
+    <ol class="footnotes">
+        {% for mark, text in footnotes %}
+        <li id="fn{{ mark }}" value="{{ mark }}">{{ text | safe }}</li>
+        {% endfor %}
+    </ol>
+    {% endif %}
 </article>
-{% if backlinks %}
 <aside class="backlinks">
-  <h2>Linked from</h2>
-  <ul>
-    {% for b in backlinks %}
-    <li><a class="note" href="{{ root }}{{ b.url }}">{{ b.title }}</a></li>
-    {% endfor %}
-  </ul>
+    <div class="head">
+        {% if backlinks %}
+        <h2>Linked from</h2>
+        {% else %}
+        <div></div>
+        {% endif %}
+        <h2><a id="print-pdf" target="_blank" href="{{ note.path.stem }}.pdf">Print PDF</a></h2>
+    </div>
+    {% if backlinks %}
+    <ul>
+        {% for b in backlinks %}
+        <li><a class="note" href="{{ root }}{{ b.url }}">{{ b.title }}</a></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
 </aside>
-{% endif %}
 {% endblock %}

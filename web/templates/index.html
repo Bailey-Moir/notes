@@ -2,25 +2,25 @@
 {% block main %}
 <h1>{{ site_title }}</h1>
 {% macro section(node, level) %}
-  {% if node.notes %}
-  <ul class="cards">
-    {% for n in node.notes %}<li><a class="note" href="{{ n.url }}">{{ n.title }}</a></li>{% endfor %}
-  </ul>
-  {% endif %}
-  {% for name, sub in node.groups.items() %}
-  <h{{ level }}>{{ name }}</h{{ level }}>
-  {{ section(sub, level + 1) }}
-  {% endfor %}
+    {% if node.notes %}
+    <ul class="cards">
+        {% for n in node.notes %}<li><a class="note" href="{{ n.url }}">{{ n.title }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% for name, sub in node.groups.items() %}
+    <h{{ level }}>{{ name }}</h{{ level }}>
+    {{ section(sub, level + 1) }}
+    {% endfor %}
 {% endmacro %}
 {{ section(tree, 2) }}
 {% if missing %}
 <details class="todo">
-  <summary>Linked but not written yet ({{ missing | length }})</summary>
-  <ul>
-    {% for name, from in missing %}
-    <li>{{ name }} <small>from {% for n in from | sort(attribute="title") %}<a class="note" href="{{ n.url }}">{{ n.title }}</a>{{ ", " if not loop.last }}{% endfor %}</small></li>
-    {% endfor %}
-  </ul>
+    <summary>Linked but not written yet ({{ missing | length }})</summary>
+    <ul>
+        {% for name, from in missing %}
+        <li>{{ name }} <small>from {% for n in from | sort(attribute="title") %}<a class="note" href="{{ n.url }}">{{ n.title }}</a>{{ ", " if not loop.last }}{% endfor %}</small></li>
+        {% endfor %}
+    </ul>
 </details>
 {% endif %}
 {% endblock %}
