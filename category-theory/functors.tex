@@ -1,0 +1,26 @@
+\documentclass{atomic}
+
+\title{Functors}
+\newcommand{\breadcrumb}{Category Theory}
+
+\begin{document}
+    \pagestyle{plain} \currentdoc{note} \noindent
+    Let $\mathcal{C}$ and $\mathcal{D}$ be \ex{Categories}{categories}. A \textit{functor} $F$ from $\mathcal{C}$ to $\mathcal{D}$ is a \ex{Functions}{function} that
+    \begin{itemize}
+        \item maps each object $x \in \mathcal{C}$ to an object $F(x) \in \mathcal{D}$, and
+        \item maps each morphism $\alpha: x \to y$ in $\mathcal{C}$ to a morphism $F(\alpha): F(x) \to F(y)$ in $D$ such that
+        \begin{itemize}
+            \item $F(1_{x}) = 1_{F(x)}$ for all $x \in \mathcal{C}$, and
+            \item $F(\beta \circ \alpha) = F(\beta) \circ F(\alpha)$ for all $\alpha : x \to y$, $\beta : y \to z$ in $\mathcal{C}$,
+        \end{itemize}
+        i.e., it preserves identity morphisms and \ex{CompositeFunctions}{composition}.
+    \end{itemize}
+
+    \begin{remark*}[Intuition]
+        A \textit{functor} is a mapping between \ex{Categories}{categories} that preserves structure.
+    \end{remark*}
+
+    \begin{definition}[Endofunctors] \label{endofunctors}
+        An \textbf{endofunction} is a \textit{functor} whose domain is equal to its codomain. Note the similarity to \ex{Endomorphisms}{endomorphisms}.
+    \end{definition}
+\end{document}

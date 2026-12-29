@@ -11,12 +11,12 @@
     \end{tikzcd}$$
     \textit{i.e. it has a complete inverse.}
 
-    \begin{definition}[Isomorphic]
+    \begin{definition}[Isomorphic] \label{isomorphic}
         Two \ex{Categories}{objects} $x$ and $y$ are \textbf{isomorphic} iff they have an \textit{isomorphism} between them. This is notated by $x \cong y$.
     \end{definition}
 
 
-\begin{theorem}
+\begin{theorem} \label{iff-split}
     A morphism is \textit{isomorphic} iff it is \ex{SplitMonicMorphisms}{split monic} and \ex{SplitEpicMorphisms}{split epic}.
 \end{theorem}
 \begin{proof}
@@ -34,6 +34,6 @@
 \end{theorem}
 \begin{proof}
     Let $\alpha : x \to y$ be an \textit{isomorphism} with two inverses $\alpha_1^{-1},\alpha_2^{-1} : y \to x$. Then
-    $$ \alpha_1^{-1} = 1_x\alpha_1^{-1} = \alpha_2^{-1}\alpha\alpha_1^{-1} = \alpha_2^{-1}1_y = \alpha_2^{-1}  $$
+    $$ \alpha_1^{-1} = 1_x\alpha_1^{-1} = \alpha_2^{-1}\alpha\alpha_1^{-1} = \alpha_2^{-1}1_y = \alpha_2^{-1}. \qquad \qed $$
 \end{proof}
 \end{document}

@@ -5,28 +5,55 @@
 
 \begin{document}
     \pagestyle{plain} \currentdoc{note} \noindent
-    test
-    A morphism $\alpha : x \to y$ is \textit{epic} iff in the situation
+    A morphism $\alpha : x \to y$ is \textit{epic} iff every \ex{CommutativeDiagrams}{commutative diagram} of the form
     $$\LARGE\begin{tikzcd}
         x \arrow[r, "\alpha"] & y \arrow[r, shift left, "\beta_1"] \arrow[r, shift right, swap, "\beta_2"] & z
     \end{tikzcd},$$
-    $$\beta_{1}\alpha = \beta_{2}\alpha \to \beta_{1} = \beta_{2},$$
-    \textit{i.e. it can be cancelled on the right.}
+    implies $\beta_{1}=\beta_{2}$. \\
+    \textit{i.e. $\beta_{1}\alpha = \beta_{2}\alpha \to \beta_{1} = \beta_{2}$, so it can be cancelled on the right.}
 
     \begin{remark*}
         \textit{This} definition is \ex{Duality}{dual} to that of \ex{MonicMorphisms}{monic morphisms}.
     \end{remark*} 
 
-    \begin{theorem}
-        In a \ex{ConcreteCategories}{concrete category}, every \ex{SurjectiveFunctions}{surjective} morphism is \textit{monic}.
+    \begin{theorem} \label{concrete-surjective-implies-epic}
+        In a \ex{ConcreteCategories}{concrete category}, every \ex{SurjectiveFunctions}{surjective} morphism is \textit{epic}.
     \end{theorem}
     \begin{proof}
-        Let $\alpha : X \to Y$ be an \ex{InjectiveFunctions}{injective} morphism in a \ex{ConcreteCategories}{concrete category} $\mathcal{C}$. Let $Z \in \mathcal{C}$ and $\beta_{1},\beta_{2} : Z \to X$ such that $\alpha\beta_{1} = \alpha\beta_{2}$. For each $z \in Z$,
-        $$\alpha(\beta_{1}(z)) = \alpha\beta_{1}(z) = \alpha\beta_{2}(z) = \alpha(\beta_{2}(z)),$$
-        meaning $\beta_{1}(z) = \beta_{2}(z)$ by the \ex{Injective Functions}{injectivity} of $\alpha$. Since this applies for all $z \in Z$, this gives $\beta_{1} = \beta_{2}$.
+        Suppose $\alpha : X \to Y$ is \ex{SurjectiveFunctions}{surjective}. 
+
+        Let $Z \in \mathcal{C}$ and $\beta_{1},\beta_{2} : Y \to Z$ such that $\beta_{1}\alpha = \beta_{2}\alpha$.
+
+        Let $y \in Y$. By the \ex{SurjectiveFunctions}{surjectivity} of $\alpha$, there exists $x \in X$ such that $\alpha(x) = y$. Thus,
+        $$\beta_{1}(y) = \beta_{1}(\alpha(x)) = \beta_{1}\alpha(x) = \beta_{2}\alpha(x) = \beta_{2}(\alpha(x)) = \beta_{2}(y).$$
+        Since $y$ is arbitrary, this gives $\beta_{1} = \beta_{2}$. $\qed$
     \end{proof}
 
     \begin{theorem}
-        In the \ex{Categories}{category} of \ex{CategoryOfSets}{sets}, \ex{CategoryOfTopologies}{topologies}, \ex{CategoryOfGroups}{groups}, and \ex{Rings}{rings}, a morphism is \ex{Injective Functions}{injective} iff it is \textit{monic}.
+        In the \ex{Categories}{categories} \ex{CategoryOfSets}{$\mathbf{Set}$}, \ex{CategoryOfTopologies}{$\mathbf{Top}$}, and \ex{CategoryOfGroups}{$\mathbf{Grp}$}, a morphism is \ex{SurjectiveFunctions}{surjective} iff it is \textit{epic}.
     \end{theorem} 
+    \begin{proof}
+        ($\implies$) \\
+        This is exactly the \hyperref[concrete-surjective-implies-epic]{above theorem}, as all of these \ex{Categories}{categories} are \ex{ConcreteCategories}{concrete}.
+
+        $\left( \impliedby \right)$ \\
+        Consider \ex{CategoryOfSets}{$\mathbf{Set}$}. Suppose $\alpha : X \to Y$ is \textit{epic}.
+        Let $\beta_{1}: Y \to \B$ be the characteristic \ex{Functions}{function} of $\text{im}\,\alpha$, meaning 
+        $$\beta_{1}(y) = \begin{cases}
+            1 & y \in \text{im}\,\alpha \\
+            0 & y \notin \text{im}\,\alpha. \\
+        \end{cases}$$
+        Let $\beta_{2} : Y \to \B$ be constantly $1$.
+        Thus $\beta_{1}\alpha=\beta_{2}\alpha$ are both are constantly $1$.
+        Since $\alpha$ is \textit{epic}, $\beta_{1}=\beta_{2}$, meaning for all $y \in Y$, $\beta_{1}(y) = 1$, so $\text{im}\,\alpha = Y$.
+        This is the definition of \ex{SurjectiveFunctions}{surjectivity}.
+
+        The proof for \ex{CategoryOfTopologies}{$\mathbf{Top}$} is the same as \ex{CategoryOfSets}{$\mathbf{Set}$}, except
+        \begin{itemize}
+            \item $\alpha$ is supposed to be \ex{Continuity}{continuous},
+            \item $\B$ has the indiscrete topology so that $\beta_{1}$ and $\beta_{2}$ are trivially \ex{Continuity}{continuous} (as the \ex{RangeAndImage}{preimage} of $\emptyset$ is $\emptyset \in \mathcal{T}_{Y}$, and the \ex{RangeAndImage}{preimage} of $\B$ is $Y \in \mathcal{T}_{Y}$).
+        \end{itemize}
+
+        I still need to prove the \ex{CategoryOfGroups}{$\mathbf{Grp}$} case. % TODO
+    \end{proof}
 \end{document}
