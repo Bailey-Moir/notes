@@ -1,0 +1,131 @@
+@font-face { font-family: "STIX Text"; src: url(fonts/STIXTwoText.ttf); font-weight: 400 700; }
+@font-face { font-family: "STIX Text"; src: url(fonts/STIXTwoText-Italic.ttf); font-weight: 400 700; font-style: italic; }
+@font-face { font-family: "STIX Math"; src: url(fonts/STIXTwoMath-Regular.otf); }
+
+/* Change the look from here. */
+:root {
+  color-scheme: light dark;
+  --paper:  light-dark(#ffffff, #14181c);
+  --panel:  light-dark(#f2f5f6, #1b2126);
+  --ink:    light-dark(#1b2328, #dde3e6);
+  --quiet:  light-dark(#5b6870, #93a0a8);
+  --rule:   light-dark(#d5dde1, #323c43);
+  --link:   light-dark(#0b5f78, #7cc5dc);
+  --theorem:    light-dark(#0b5f78, #7cc5dc);
+  --definition: light-dark(#8a4b08, #e0a968);
+  --measure: 42rem;
+  --text: "STIX Text", "STIX Two Text", serif;
+  --ui: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 112.5%; scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--text);
+       display: grid; grid-template-columns: 17rem minmax(0, 1fr); }
+math { font-family: "STIX Math", "STIX Two Math", math; font-size: 1.02em; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; text-wrap: balance; }
+h1 { font-size: 2.2rem; margin: 0 0 1.5rem; }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* Sidebar */
+.sidebar { background: var(--panel); border-right: 1px solid var(--rule); height: 100vh; position: sticky; top: 0;
+           overflow-y: auto; padding: 1.5rem 1rem; font: .8rem/1.4 var(--ui); }
+.sidebar .home { font: 600 1.25rem var(--text); color: var(--ink); text-decoration: none; }
+.sidebar input { width: 100%; margin: 1rem 0 .5rem; padding: .4rem .6rem; font: inherit; color: inherit;
+                 background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar ul ul { padding-left: .7rem; margin-left: .25rem; border-left: 1px solid var(--rule); }
+.sidebar li a { display: block; padding: .2rem .4rem; color: var(--ink); text-decoration: none; border-radius: 3px; }
+.sidebar li a:hover { background: var(--rule); }
+.sidebar li a[aria-current] { color: var(--link); font-weight: 600; }
+.sidebar summary { padding: .4rem 0 .2rem; color: var(--quiet); font-weight: 600; cursor: pointer; }
+.sidebar .menu > summary { display: none; }
+
+/* Page */
+main { padding: 3.5rem clamp(1.1rem, 5vw, 5rem) 6rem; min-width: 0; }
+main > * { max-width: var(--measure); }
+.crumbs { margin: 0 0 .3rem; font: .8rem var(--ui); color: var(--quiet); }
+.body p { margin: 0 0 .8rem; }
+.body ul, .body ol { padding-left: 1.6rem; margin: 0 0 .8rem; }
+.body li p { margin-bottom: .3rem; }
+.body section > h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem; }
+blockquote { margin: 1rem 0; padding-left: 1.2rem; border-left: 1px solid var(--rule); }
+
+/* Links between notes; .unwritten marks a link whose note does not exist yet. */
+a.note, a.ltx_ref { text-decoration-thickness: 1px; text-underline-offset: .18em;
+         text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+a.note:hover, a.ltx_ref:hover { text-decoration-color: currentColor; }
+.unwritten { text-decoration: underline dotted var(--quiet) 1px; text-underline-offset: .2em; }
+svg a.note { fill: var(--link); color: var(--link); }
+svg a.note:hover { text-decoration: underline; }
+
+/* What LaTeXML calls things */
+.ltx_font_italic { font-style: italic; }
+.ltx_font_bold { font-weight: 700; }
+.ltx_font_upright { font-style: normal; }
+.ltx_centering, .ltx_align_center { text-align: center; }
+.ltx_align_right { text-align: right; }
+.ltx_align_left { text-align: left; }
+
+.ltx_theorem { margin: 1.6rem 0; padding-left: 1.1rem; border-left: 3px solid var(--theorem); }
+.ltx_theorem > .ltx_title { margin: 0 0 .2rem; color: var(--theorem); }
+.ltx_theorem_definition { border-color: var(--definition); }
+.ltx_theorem_definition > .ltx_title { color: var(--definition); }
+.ltx_theorem_remark, .ltx_theorem_example { border-color: var(--rule); }
+.ltx_theorem_remark > .ltx_title, .ltx_theorem_example > .ltx_title { color: inherit; }
+.ltx_theorem_proof { border-color: transparent; }
+.ltx_theorem + .ltx_theorem_proof { margin-top: -.6rem; }
+.ltx_theorem_proof > .ltx_title { color: var(--quiet); }
+.ltx_theorem > :last-child, .ltx_theorem > :last-child > :last-child { margin-bottom: 0; }
+/* Statements are set in italics, as on paper; remarks and proofs are not. */
+.ltx_theorem:not(.ltx_theorem_remark, .ltx_theorem_proof) > .ltx_para { font-style: italic; }
+:target { background: color-mix(in srgb, var(--link) 12%, transparent); }
+
+/* Displayed maths: scroll sideways rather than squash on a phone. */
+.display { overflow-x: auto; overflow-y: hidden; margin: .8rem 0; }
+.ltx_eqn_table { margin: 0 auto; border-spacing: 0; }
+.ltx_eqn_cell { padding: .25rem 0; white-space: nowrap; vertical-align: baseline; }
+.ltx_eqn_cell.ltx_align_left:not(:nth-last-child(2)) { padding-right: 2em; }
+
+.diagram { display: inline-block; vertical-align: middle; max-width: 100%; overflow-x: auto; }
+.diagram svg { display: block; }
+math .diagram { overflow: visible; vertical-align: baseline; max-width: none; }
+.ltx_centering > .ltx_p:has(> .diagram), .ltx_p.ltx_align_center:has(.diagram) { margin: 1.5rem 0; }
+
+.fnmark { font-size: .7em; line-height: 0; }
+math .fnmark { position: relative; top: -.55em; vertical-align: baseline; line-height: 1; }
+.fnmark a { text-decoration: none; padding: 0 .15em; }
+.footnotes { margin-top: 2.5rem; padding: .8rem 0 0 1.4rem; border-top: 1px solid var(--rule); font-size: .88rem; }
+.backlinks { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .9rem; }
+.backlinks h2 { font: 600 .8rem var(--ui); color: var(--quiet); margin: 0 0 .5rem; }
+.backlinks ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+
+/* Front page */
+.cards { list-style: none; padding: 0; columns: 2; }
+.cards li { padding: .15rem 0; break-inside: avoid; }
+main > h2 { margin: 2.5rem 0 .5rem; padding-bottom: .3rem; border-bottom: 1px solid var(--rule); }
+main > h3 { margin: 1.5rem 0 .3rem; font-size: 1.05rem; }
+.todo { margin-top: 3rem; color: var(--quiet); font-size: .9rem; }
+.todo summary { cursor: pointer; }
+
+/* Hover preview */
+.preview { position: absolute; z-index: 5; width: min(26rem, calc(100vw - 2rem)); max-height: 20rem; overflow: auto;
+           padding: .9rem 1.1rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+           box-shadow: 0 6px 24px rgb(0 0 0 / .16); font-size: .88rem; }
+.preview h1 { font-size: 1.05rem; margin: 0 0 .4rem; }
+.preview .ltx_theorem { margin: 0; }
+.preview p { margin: 0 0 .5rem; }
+
+.build-error { color: light-dark(#a3211b, #ff9b92); }
+
+@media (max-width: 55rem) {
+  body { display: block; }
+  .sidebar { height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--rule); padding: .9rem 1.1rem; }
+  .sidebar .menu > summary { display: list-item; }
+  main { padding-top: 2rem; }
+  .cards { columns: 1; }
+  .ltx_p:has(> math) { overflow-x: auto; overflow-y: hidden; }
+  h1 { font-size: 1.8rem; }
+}
+.ltx_graphics { max-width: 100%; height: auto; }

@@ -1,0 +1,29 @@
+# -*- mode: perl -*-
+# How LaTeXML reads \documentclass{atomic}. The PDF build never sees this file.
+package LaTeXML::Package::Pool;
+use strict;
+use warnings;
+use LaTeXML::Package;
+
+LoadClass('article');
+RequirePackage($_) for qw(amsmath amssymb amsthm mathrsfs hyperref graphicx slashed);
+
+# LaTeXML prints \iff as a short arrow; LaTeX prints a long one.
+DefMath('\iff', "\x{27FA}", role => 'METARELOP', meaning => 'iff');
+
+RawTeX(<<'EoTeX');
+% Page-layout commands mean nothing on the web.
+\renewcommand{\pagestyle}[1]{}
+\newcommand{\currentdoc}[1]{}
+
+% Links between notes. build.py turns note:Name/label into a real address.
+\newcommand{\ex}[3][note]{\href{note:#2/#1}{#3}}
+\newcommand{\exref}[2][note]{\href{noteref:#2/#1}{?}}
+
+% build.py swaps each tikzcd for one of these, then puts the drawn SVG here.
+\newcommand{\atomicdiagram}[1]{\href{diagram:#1}{diagram}}
+
+\input{notation.tex}
+EoTeX
+
+1;
