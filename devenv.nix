@@ -34,7 +34,15 @@
   };
 
   # Fonts copied into the site.
-  env.SITE_FONTS = "${pkgs.stix-two}/share/fonts";
+  env.SITE_FONTS = "${
+    pkgs.symlinkJoin {
+      name = "site-fonts";
+      paths = [
+        pkgs.inter
+        pkgs.newcomputermodern
+      ];
+    }
+  }/share/fonts";
 
   # `devenv up` runs the live preview.
   processes.site.exec = "site serve";
