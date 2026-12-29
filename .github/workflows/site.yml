@@ -22,7 +22,7 @@ jobs:
       - uses: cachix/cachix-action@v18
         with:
           name: devenv      # ready-made downloads, so less to build
-      - run: nix profile add nixpkgs#devenv
+      - run: nix profile add github:NixOS/nixpkgs/nixos-26.11#devenv
       - run: devenv shell -- site build
       - uses: actions/upload-pages-artifact@v5
         with:
