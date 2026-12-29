@@ -1,0 +1,31 @@
+name: Publish site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:        # adds a "Run workflow" button
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - uses: cachix/cachix-action@v18
+        with:
+          name: devenv      # ready-made downloads, so less to build
+      - run: nix profile add nixpkgs#devenv
+      - run: devenv shell -- site build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site
+      - id: deploy
+        uses: actions/deploy-pages@v5

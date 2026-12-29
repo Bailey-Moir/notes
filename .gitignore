@@ -3,3 +3,4 @@ build
 _site
 .devenv*
 web/.cache
+web/note-links.sty
