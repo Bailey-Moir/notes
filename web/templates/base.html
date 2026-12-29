@@ -14,7 +14,7 @@
     <li><a href="{{ root }}{{ n.link }}"{% if n.url == url %} aria-current="page"{% endif %}>{{ n.title }}</a></li>
     {% endfor %}
     {% for name, sub in node.groups.items() %}
-    <li class="group"><details open><summary>{{ name }}</summary>{{ branch(sub) }}</details></li>
+    <li class="group"><details data-name="{{ name }}"><summary>{{ name }}</summary>{{ branch(sub) }}</details></li>
     {% endfor %}
 </ul>
 {% endmacro %}

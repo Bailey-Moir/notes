@@ -1,16 +1,23 @@
-// Fold the note list away on a phone.
+// Fold the note list away on a phone
 const menu = document.querySelector('.menu')
 if (matchMedia('(max-width: 55rem)').matches) menu.open = false
 document.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' })
 
-// Filter the sidebar.
+// Auto unfold
+for (const group of document.querySelectorAll('li.group > details')) {
+    const key = `group-${group.dataset['name']}`
+    if (localStorage.getItem(key) === 'true') group.open = true
+    group.addEventListener('toggle', _ => localStorage.setItem(key, group.open))
+}
+
+// Filter the sidebar
 document.querySelector('#filter').addEventListener('input', e => {
     const q = e.target.value.trim().toLowerCase()
     for (const li of document.querySelectorAll('.sidebar li:not(.group)')) li.hidden = !li.textContent.toLowerCase().includes(q)
     for (const g of document.querySelectorAll('.sidebar .group')) g.hidden = !g.querySelector('li:not(.group):not([hidden])')
 })
 
-// Hover a link to another note to preview its opening, or the theorem it points at.
+// Hover a link to another note to preview its opening, or the theorem it points at
 if (matchMedia('(hover: hover)').matches) {
     const pages = new Map()
     const load = url => {
@@ -56,7 +63,7 @@ if (matchMedia('(hover: hover)').matches) {
     }
 }
 
-// `site serve`: reload when a note is rebuilt.
+// `site serve`: reload when a note is rebuilt
 if ('live' in document.body.dataset) {
     let seen
     setInterval(async () => {
@@ -68,8 +75,8 @@ if ('live' in document.body.dataset) {
     }, 500)
 }
 
+// Print PDF
 const pdfLink = document.querySelector('#print-pdf')
-
 function printPdf(event) {
     event.preventDefault()
     document.querySelector('#pdf-frame')?.remove()
@@ -88,7 +95,6 @@ function printPdf(event) {
     frame.src = pdfLink.href
     document.body.append(frame)
 }
-
 if (pdfLink) {
     pdfLink.addEventListener('click', printPdf)
     document.addEventListener('keydown', event => {
