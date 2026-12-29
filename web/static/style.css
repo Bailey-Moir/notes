@@ -23,6 +23,8 @@
   --ink: light-dark(#1b2328, #dde3e6);
   --quiet: light-dark(#5b6870, #93a0a8);
   --rule: light-dark(#d5dde1, #323c43);
+  --link: light-dark(#029286, #c7a1fd);
+  --theorem: light-dark(#029286, #c9026f);
   --link: light-dark(#c7a1fd, #029286); /* #c7a1fd */
   --theorem: light-dark(#c9026f, #029286); /* #c9026f */
   --definition: light-dark(#8a4b08, #e0a968);
