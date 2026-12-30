@@ -1,0 +1,83 @@
+\documentclass{atomic}
+
+\title{Topological Bases}
+\newcommand{\breadcrumb}{Topology}
+
+\begin{document}
+    \pagestyle{plain} \currentdoc{note} \noindent
+    In a \ex{TopologicalSpaces}{topological space} $\left( X,\mathcal{T} \right)$, a \ex{Collections}{collection} $\mathcal{B} \subseteq \mathcal{T}$ is called a \textit{basis} on $X$ iff every \ex[open-sets]{TopologicalSpaces}{open set} in the space is a \ex{UnionsAndIntersections}{union} of elements of $\mathcal{B}$;
+    \begin{align*}
+        & \forall A \in \mathcal{T}, \exists \mathcal{U} \subseteq \mathcal{B} : A = \bigcup \mathcal{U} \\
+        \color{gray} \iff \quad & \mathcal{T} = \left\{ \bigcup \mathcal{U} : \mathcal{U} \subseteq \mathcal{B} \right\}.
+    \end{align*}
+    
+    \begin{theorem}[Open Equivalence] \label{open-equivalence}
+        $ S \in \mathcal{T} \iff \forall p \in S, \exists B \in \mathcal{B} : p \in B \subseteq S $.
+    \end{theorem}
+    \begin{proof}
+        $\left( \implies \right)$ Let $\mathcal{U} \subseteq \mathcal{B}$ s.t. $S = \cup \, \mathcal{U}$. For any $p \in S$, there must then be some $B \in \mathcal{U} \subseteq \mathcal{B}$ such that $p \in B$. Note that $B \subseteq S$ is given by being in $\mathcal{U}$.
+
+        $\left( \impliedby \right)$ Let $p \in S$ be given. Then by the premise, there exists $B_p \in \mathcal{B}$ s.t. $p \in B \subseteq S$. \ex{UnionsAndIntersections}{Unioning} over $p \in S$ then gives
+        $$\begin{array}{c}
+            \displaystyle S = \bigcup_{p \in S} \{ p \} \subseteq \bigcup_{p \in S} B_p \subseteq S \\
+            \displaystyle \implies \quad  S = \bigcup_{p \in S} B_p \in \mathcal{T}, \phantom{\quad \impliedby}
+        \end{array}$$
+        as \ex[open-sets]{TopologicalSpaces}{open sets} ($B_p$'s) are closed under arbitrary \ex{UnionsAndIntersections}{union}.
+    \end{proof}
+
+    \begin{theorem}[Valid Induced Topologies]
+        $\mathcal{B} \subseteq \mathcal{P}(X)$ induces a valid \ex{TopologicalSpaces}{topology} on $X$ as a \textit{basis} iff
+        \begin{enumerate}
+            \item $\mathcal{B}$ covers $X$ ($\bigcup \mathcal{B} = X$), and
+            \item $\forall B_{1},B_{2} \in \mathcal{B}, \forall p \in B_{1} \cap B_{2}, \exists B \in \mathcal{B} : p \in B \subseteq B_{1} \cap B_{2}$.
+        \end{enumerate}
+    \end{theorem}
+    \begin{proof}
+        $\left( \implies \right)$
+        Let $\left( X,\mathcal{T} \right)$ be a \ex{TopologicalSpaces}{topological space} with a \textit{basis} $\mathcal{B} \subseteq \mathcal{T}$.
+        \begin{enumerate}
+            \item By the definition of a \ex{TopologicalSpaces}{topology}, $X \in \mathcal{T}$, so by the definition of a \textit{basis}, there exists $\mathcal{U} \subseteq \mathcal{B}$ such that
+            \begin{align*}
+                X &= \bigcup \mathcal{U} \subseteq \bigcup \mathcal{B} && \mathcal{U} \subseteq \mathcal{B} \\
+                X &\supseteq \bigcup \mathcal{B} && \mathcal{B} \subseteq \mathcal{P}(X) \\
+                \implies \quad X &= \bigcup \mathcal{B}
+            \end{align*}
+
+            \item Let $B_{1},B_{2} \in \mathcal{B}$.
+            Since \ex[open-sets]{TopologicalSpaces}{open sets} are closed under finite \ex{UnionsAndIntersections}{intersection}, $U = B_{1} \cap B_{2} \in \mathcal{T}$.
+            By \hyperref[open-equivalence]{the open equivalence theorem above}, for all $p \in U$, there exists some $B \in \mathcal{B}$ such that $p \in B \subseteq U$.
+        \end{enumerate}
+
+        $\left( \impliedby \right)$
+        Let $\mathcal{B} \subseteq \mathcal{P}(X)$ satisfy properties 1 and 2, and let
+        $$\mathcal{T} = \left\{ \bigcup \mathcal{U} : \mathcal{U} \subseteq \mathcal{B} \right\}.$$
+        The \ex{TopologicalSpaces}{topological space axioms} can then be proven:
+        \begin{enumerate}
+            \item $\emptyset \in \mathcal{T}$ and $X \in \mathcal{T}$. \\
+            Let $\mathcal{U} = \emptyset$ since $\emptyset \subseteq \mathcal{B}$. This gives $\cup \emptyset = \emptyset \in \mathcal{T}$. \\
+            Let $\mathcal{U} = \mathcal{B}$ since $\mathcal{B} \subseteq \mathcal{B}$. By property 1, this gives $\cup \mathcal{B}=X\in \mathcal{T}$.
+
+            \item $\mathcal{T}$ is closed under arbitrary \ex{UnionsAndIntersections}{unions}.\\
+            For all $\alpha \in I$ (for some \ex{IndexingSets}{indexing set} $I$), let $U_{\alpha} \in \mathcal{T}$. We need to show that
+            $$\bigcup_{\alpha \in I} U_{\alpha} \in \mathcal{T}$$
+            By the above definition of $\mathcal{T}$, for each $U_{\alpha}$, there exists some $\mathcal{U}_{\alpha} \subseteq \mathcal{B}$ such that $U_{\alpha} = \bigcup \mathcal{U}_{\alpha}$. Thus,
+            $$\bigcup_{\alpha \in I} U_{\alpha} = \bigcup_{\alpha \in I} \left( \bigcup \mathcal{U_{\alpha}} \right) = \bigcup \left( \bigcup_{\alpha \in I} \mathcal{U_{\alpha}} \right) \in \mathcal{T},$$
+            as $\displaystyle \bigcup_{\alpha \in I} \mathcal{U_{\alpha}} \subseteq \mathcal{B}$.
+
+            \item $\mathcal{T}$ is closed under finite \ex{UnionsAndIntersections}{intersections}.\\
+            Let $U_1,U_2 \in \mathcal{T}$. By the definition of $\mathcal{T}$, there exists $\mathcal{U}_1,\mathcal{U}_2 \subseteq \mathcal{B}$ such that $U_1 = \cup \, \mathcal{U}_1$ and $U_2 = \cup \, \mathcal{U}_2$. 
+            \begin{equation}
+                U_1 \cap U_2 = \left( \bigcup \mathcal{U}_1 \right) \cap \left( \bigcup \mathcal{U}_2 \right) = \bigcup \{ B_{1} \cap B_{2} : B_{1} \in \mathcal{U}_1, B_{2} \in \mathcal{U}_2 \}.
+                \label{eq:UcapV}
+            \end{equation}
+            We need to show that $U_1 \cap U_2 \in \mathcal{T}$, and then the rest is given by \ex{Induction}{induction}. Axiom 2 has already been proven above, giving that $\mathcal{T}$ is closed under arbitrary \ex{UnionsAndIntersections}{unions}. Applying this to equation \eqref{eq:UcapV}, all that remains to be shown is that: for any fixed $B_{1}, B_{2} \in \mathcal{B}$, $B_1 \cap B_2 \in \mathcal{T}$.
+
+            If $B_{1} \cap B_{2}$ is non-\ex{EmptySet}{empty}, then by property 2, for any $p \in B_{1} \cap B_{2}$, there exists a \textit{basis} element $B_{p} \in \mathcal{B}$ such that $p \in B_{p} \subseteq B_{1} \cap B_{2}$. Thus,
+            $$B_{1} \cap B_{2} \subseteq \bigcup_{p \in B_{1} \cap B_{2}} B_{p} \subseteq B_{1} \cap B_{2},$$
+            so
+
+            $$B_{1} \cap B_{2} = \bigcup_{p \in B_{1} \cap B_{2}} B_{p} \in \mathcal{T}.$$
+            If $B_{1} \cap B_{2}$ is \ex{EmptySet}{empty}, then $B_{1} \cap B_{2} = \emptyset \in \mathcal{T}$. \qed
+        \end{enumerate}
+    \end{proof}
+\end{document}

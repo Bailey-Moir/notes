@@ -35,6 +35,7 @@
       "xkeyval"
       "etoolbox"
       "tools"
+      "xcolor"
 
       # Needed for the PDFs
       "parskip"

@@ -21,14 +21,13 @@
         \textit{i.e. $\mathit{p \in \inte S}$ iff $\mathit{p}$ has a \ex{Neighbourhoods}{neighbourhood} contained in $\mathit{S}$}
     \end{characterisation*}
     \begin{proof}
-        \phantom{}\vspace{-2em}
         \begin{align*}
             p \in \inte S &\iff \exists A \subseteq X : p \in A \land A \subseteq S \land A \in \mathcal{T} \\
             &\iff \exists A \subseteq \mathcal{N}_p : A \subseteq S.\text{\footnotemark[2]} \qquad \qed
         \end{align*}
     \end{proof}
 
-    \begin{theorem} \label{open}
+    \begin{theorem}[Open Equivalence] \label{open-equivalence}
         $S \in \mathcal{T} \iff S = \inte S$.
     \end{theorem}
     \begin{proof}
@@ -36,7 +35,7 @@
         If $S \in \mathcal{T}$, then $S \in \mathcal{P}(S) \cap \mathcal{T}$. By the definition the \ex{PowerSets}{power set}, all other elements are \ex{Subsets}{subsets} of $S$, so \ex{UnionsAndIntersections}{unioning} them will give $S$. Thus, $\inte S = S$.
         
         ($\impliedby$)
-        If $S = \inte S \in \mathcal{T}$, $S \in \mathcal{T}$. $\qed$
+        If $S = \inte S \in \mathcal{T}$, $S \in \mathcal{T}$. \qed
     \end{proof}
 
 

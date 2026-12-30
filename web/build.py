@@ -265,19 +265,12 @@ def tidy(note):
     else:
         note.title_html = html.escape(note.title)
 
-    # The \phantom{} line that proofs opening with an align need on paper.
-    for el in body.select(".ltx_phantom"):
-        p = el.find_parent("p")
-        el.decompose()
-        if p and not p.get_text(strip=True) and not p.find(True):
-            p.decompose()
     for h in body.select("h6"):
         h.name = "p"
     for li in body.select("ul.ltx_itemize > li, ol.ltx_enumerate > li"):
         li.attrs.pop("style", None)
         if li.find(class_="ltx_tag"):
             li.find(class_="ltx_tag").decompose()
-
     # Foldable Proofs
     for el in body.select("div.ltx_theorem_proof"):
         title = el.select_one("p.ltx_title_theorem")

@@ -1,0 +1,61 @@
+\documentclass{atomic}
+
+\title{Sequence Convergence}
+\newcommand{\breadcrumb}{Topology $>$ Convergence}
+
+\begin{document}
+    \pagestyle{plain} \currentdoc{note} \noindent
+
+
+    A \ex{Sequences}{sequence} $\left( a_{n} \right)$ of points in a \ex{TopologicalSpaces}{topological space} $\left( X,\mathcal{T} \right)$ \textit{converges} to $L$ iff
+    \begin{align}
+        & \forall A \in \mathcal{N}_{L}, \exists N \in \N: \forall n \ge N, a_{n} \in A \nonumber\\
+        \color{gray} \iff \quad & \forall B \in \mathcal{B} \cap \mathcal{N}_{L}, \exists N \in \N: \forall n \ge N, a_{n} \in B \label{eq:defintion-1}
+    \end{align}
+    \textit{iff for any \ex{Neighbourhoods}{neighbourhood} $\mathit{A}$ of $\mathit{L}$, eventually the \ex{Sequences}{sequence} is contained in $\mathit{A}$.}
+
+    \begin{proof}[\ref{eq:defintion-1}]
+        $\left( \implies \right)$
+        Restricting $A$ in the first definition to be a \ex{TopologicalBases}{basis element} $B \in \mathcal{B} \subseteq \mathcal{T}$ gives the concluision directly.
+
+        $\left( \impliedby \right)$
+        Let $A \in \mathcal{N}_L$\footnotemark[1] be given. By definition of \ex{TopologicalBases}{topological bases}, there must exist $\mathcal{U} \subseteq \mathcal{B}$ such that $A =\bigcup \mathcal{U}$.
+
+        Since $A$ is a \ex{Neighbourhoods}{neighbourhood} of $L$, there must exist some $B \in \mathcal{U}$ that is a \ex{Neighbourhoods}{neighbourhood} of $L$.
+
+        Thus by the premise (the definition we are trying to prove), there exists $N \in\N$ such that for all $n \ge N$, $a_n \in B \subseteq A$.  $\square$
+    \end{proof}
+
+    \begin{theorem}[Distinct Sequence Limits are Limit Point]
+        For any non-eventually constant \ex{Sequences}{sequence} $\left( a_{n} \right)$ with \textit{limit} $L$, $L$ is a \ex{LimitPoints}{limit point} of $\{ a_{n}\}$.
+    \end{theorem}
+    
+    \begin{proof}
+        Suppose $\left( a_{n} \right)$ is a non-eventually constant \ex{Sequences}{sequence} with \textit{limit} $L$. 
+
+        Let $A \in \mathcal{N}_L$\footnotemark[1] be given. By the premise, there exists $N \in \N$ such that $S = \left\{ a_{n} \right\}_{n \ge N} \subseteq A$. Further, since $\left( a_n \right)$ is not eventually constant, $S \ne \{ L \}$. Thus,
+        \begin{align*}
+            S \cap A &= S && S \subseteq A \\
+            &\not\subseteq \{ L \} \\
+            \implies \quad \left\{ a_n \right\} \cap A &\not\subseteq \{ L \}. && S \subseteq \left\{ a_n \right\}
+        \end{align*}
+        Since $A$ is arbitrary, this gives that $L$ is a limit point of $\left\{ a_n \right\}$. \qed
+    \end{proof}
+
+
+    \begin{theorem}[Sequence Limits are in Closure]
+        If $\{ a_{n} \} \subseteq S \subseteq X$ with $a_{n} \to L$, then $L \in \bar{S}$\footnotemark[2].
+    \end{theorem}
+    \begin{proof}
+        \begin{align*}
+            &\forall A \in \mathcal{N}_{L}\text{\footnotemark[1]}, \exists N \in \N: \forall n \ge N, a_{n} \in A  \\
+            \implies \quad &\forall A \in \mathcal{N}_{L}, \exists N \in \N : a_{N} \in A \\
+            \implies \quad &\forall A \in \mathcal{N}_{L}, \{ a_{n} \} \cap A \ne \emptyset \\
+            \implies \quad &\forall A \in \mathcal{N}_{L}, S \cap A \ne \emptyset && \{ a_{n} \} \subseteq S
+        \end{align*}
+        Thus, by the the \ex[characterisation]{Closures}{characterisation of closures}, $L \in \bar{S}$. \qed
+    \end{proof}
+    
+    \footnotetext[1]{\ex[notation]{Neighbourhoods}{Neighbourhood Notation}}
+    \footnotetext[2]{\ex{Closures}{Closure}}
+\end{document}

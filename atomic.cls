@@ -9,6 +9,7 @@
 \RequirePackage{mathrsfs}
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
+\RequirePackage{xcolor}
 \RequirePackage[skip=5pt]{parskip}
 
 \RequirePackage{amsthm}

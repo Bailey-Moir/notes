@@ -12,7 +12,7 @@
         &= S \cup S'\text{\footnotemark[1]} \label{ScupS'}
     \end{align}
 
-    \begin{proof}[of line \ref{ScupS'}]
+    \begin{proof}[\ref{ScupS'}]
         We will prove this by showing 
         \begin{enumerate}
             \item $S \cup S'$ is \ex{ClosedSets}{closed}, and that
@@ -52,7 +52,7 @@
 
         ($\impliedby$) \textbf{\ex{ProofByContraposition}{Proof by Contraposition}} \\
         Let $p \in \overline{S}^c$. $\overline{S}^c \in \mathcal{N}_p$, and $S \cap \overline{S}^c = \emptyset$ since $S \subseteq \overline{S}$.
-        Thus, $\overline{S}^c$ satisfies $A$ in $\exists A \in \mathcal{N}_p : S \cap A = \emptyset$. $\qed$
+        Thus, $\overline{S}^c$ satisfies $A$ in $\exists A \in \mathcal{N}_p : S \cap A = \emptyset$. \qed
     \end{proof}
 
     \begin{characterisation*}[by Sequences] \label{sequence-characterisation}
@@ -60,7 +60,7 @@
     \end{characterisation*}
     \begin{proof}
         $\left( \implies \right)$
-        Let $p \in \overline S = S \cup S'$\footnotemark[1], given in line \ref{ScupS'}.
+        Let $p \in \overline S = S \cup S'$\footnotemark[1], given in line \eqref{ScupS'}.
 
         Suppose $p \in S$. Then the \ex{Sequences}{sequence} $x_{n} = p \in S$ \ex{SequenceConvergence}{converges} to $p$.
 
@@ -70,7 +70,7 @@
         Since \ex[hausdorff]{ClosedSetContainLimitPoints}{closed sets contain their limits}, if there exists $\left( x_{n} \right) \subseteq S \subseteq \overline S$ that converges to $p \in X$, $p \in \overline S$.
     \end{proof}
 
-    \begin{theorem} \label{properties}
+    \begin{theorem}[Closed Equivalence] \label{closed-equivalence}
         $S^c \in \mathcal{T} \iff S = \overline{S}$.
     \end{theorem}
     \begin{proof}
@@ -78,10 +78,10 @@
         If $S^c \in \mathcal{T}$ ($S$ is \ex{ClosedSets}{closed}), then $S \subseteq S$ and $S^c \in \mathcal{T}$, so $\overline{S}$ is given through \ex{UnionsAndIntersections}{intersection} with $S$, meaning $\overline{S} \subseteq S$. Together with the identity $S \subseteq \overline{S}$, this give $S = \overline{S}$.
 
         ($\impliedby$)
-        If $S = \overline{S}$, since $\overline{S}^c \in \mathcal{T}$, $S^c \in \mathcal{T}$. $\qed$
+        If $S = \overline{S}$, since $\overline{S}^c \in \mathcal{T}$, $S^c \in \mathcal{T}$. \qed
     \end{proof}
 
-    \begin{properties}
+    \begin{properties} \label{properties}
         Let $E,F \in X$.
         \begin{enumerate}
             \item $E \subseteq F \to \overline E \subseteq \overline F$.

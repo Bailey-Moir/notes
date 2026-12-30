@@ -6,7 +6,7 @@ use warnings;
 use LaTeXML::Package;
 
 LoadClass('article');
-RequirePackage($_) for qw(amsmath amssymb amsthm mathrsfs hyperref graphicx slashed);
+RequirePackage($_) for qw(amsmath amssymb amsthm mathrsfs hyperref graphicx slashed xcolor);
 
 # LaTeXML prints \iff as a short arrow; LaTeX prints a long one.
 DefMath('\iff', "\x{27FA}", role => 'METARELOP', meaning => 'iff');
