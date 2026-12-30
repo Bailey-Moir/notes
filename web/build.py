@@ -266,12 +266,15 @@ def tidy(note):
 
     # Footnotes: a numbered mark in the text, the note itself at the foot of the page.
     note.footnotes = []
+    seen_marks = set()
     for el in body.select(".ltx_role_footnote"):
         mark = el.find(class_="ltx_note_mark").get_text(strip=True)
         content = el.find(class_="ltx_note_content")
         for junk in content.select(".ltx_note_mark, .ltx_tag_note"):
             junk.decompose()
-        note.footnotes.append((mark, content))
+        if mark not in seen_marks:
+            seen_marks.add(mark)
+            note.footnotes.append((mark, content))
         content.extract()
         ident = el.get("id")
         el.clear()

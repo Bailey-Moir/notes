@@ -6,11 +6,34 @@
 \begin{document}
     \pagestyle{plain} \currentdoc{note} \noindent
     The \textit{closure} $\overline{S}$ of $S \subseteq X$ is the \ex{UnionsAndIntersections}{intersection} of all containing \ex{ClosedSets}{closed sets}:
-    \begin{align*}
-        \overline{S} &= \bigcap \{ A \subseteq X : S \subseteq A \land A^c \in \mathcal{T} \} \\
-        &= S \cup \partial S \\
-        &= \inte S \cup \partial S
-    \end{align*}
+    \begin{align}
+        \overline{S} &= \bigcap \{ A \subseteq X : S \subseteq A \land A^c \in \mathcal{T} \} \nonumber\\
+        &= \inte S \cup \partial S \nonumber\\
+        &= S \cup S'\text{\footnotemark[1]} \label{ScupS'}
+    \end{align}
+
+    \begin{proof}[of line \ref{ScupS'}]
+        We will prove this by showing 
+        \begin{enumerate}
+            \item $S \cup S'$ is \ex{ClosedSets}{closed}, and that
+            \item it is the smallest \ex{ClosedSets}{closed set} containing $S$, implying it is $\overline{S}$.
+        \end{enumerate}
+
+        Take $p \in \left( S' \cup S \right)^c = S'^c \cap S^c$, by De Morgan's laws.
+        Thus $p \notin S'$, meaning $p$ is not a \ex{LimitPoints}{limit point} of $S$, so there exists $A \in \mathcal{N}_{p}$ such that
+        \begin{align*}
+            &S \cap A \subseteq \{ p \}. \\
+            \implies & A \setminus \{ p \} \subseteq S^c \\
+            \implies & A \subseteq S^c. && p \in S^c
+        \end{align*}
+        Since $S'$ \ex[closed]{LimitPoints}{is closed}, there also exists $B \in \mathcal{N}_{p}$ such that $B \subseteq S'^c$. Therefore, there exists
+        $$\underbrace{A \cap B}_{\in \mathcal{T}} \subseteq S'^c \cap S^c,$$
+        meaning $\left( S' \cup S \right)^c \in \mathcal{T}$. $\quad\square_{1}$
+
+        Let $p \in S' \setminus S$. Then there exists a \ex{Sequences}{sequence} of distinct points $(x_{n}) \subseteq S$ that \ex{SequenceConvergence}{converges} to $p$.
+        Thus, any \ex{ClosedSets}{closed set} containing $S$ must contain this limit $p$, as \ex{ClosedSetsContainLimitPoints}{closed sets contain their limits}.
+        Therefore, any \ex{ClosedSets}{closed set} containing $S$ must contain $S'$. Since $S \cup S'$ is also \ex{ClosedSets}{closed}, every \ex{ClosedSets}{closed set} must contain $S \cup S'$. Therefore, $S \cup S' = \overline S$. $\quad \square_{2}$
+    \end{proof}
 
     \begin{itemize}
         \item $\overline{S}^c \in \mathcal{T}$
@@ -18,7 +41,7 @@
     \end{itemize}
 
     \begin{characterisation*} \label{characterisation}
-        $p \in \overline{S} \iff \forall A \in \mathcal{N}_p : S \cap A \ne \emptyset$\footnotemark.
+        $p \in \overline{S} \iff \forall A \in \mathcal{N}_p : S \cap A \ne \emptyset$\footnotemark[2].
     \end{characterisation*}
     \begin{proof}
         $\left( \implies \right)$ \textbf{\ex{ProofByContraposition}{Proof by Contraposition}} \\
@@ -31,7 +54,22 @@
         Thus, $\overline{S}^c$ satisfies $A$ in $\exists A \in \mathcal{N}_p : S \cap A = \emptyset$. $\qed$
     \end{proof}
 
-    \begin{theorem}
+    \begin{characterisation*} \label{sequence-characterisation}
+        In \ex{HausdorffSpaces}{Hausdorff spaces}, $p \in \overline{S} \iff  \exists \left( x_{n} \right) \subseteq S : \lim x_{n} = p$.
+    \end{characterisation*}
+    \begin{proof}
+        $\left( \implies \right)$
+        Let $p \in \overline S = S \cup S'$\footnotemark[1], given in line \ref{ScupS'}.
+
+        Suppose $p \in S$. Then the \ex{Sequences}{sequence} $x_{n} = p \in S$ \ex{SequenceConvergence}{converges} to $p$.
+
+        Suppose $p$ is a \ex{LimitPoints}{limit point} of $S$. By \ex[distinct-sequence]{LimitPoints}{this theorem}, this gives that there is a \ex{Sequences}{sequence} in $S$ that \ex{SequenceConvergence}{converges} to $p$.
+
+        $\left( \impliedby \right)$
+        Since \ex[hausdorff]{ClosedSetContainLimitPoints}{closed sets contain their limits}, if there exists $\left( x_{n} \right) \subseteq S \subseteq \overline S$ that converges to $p \in X$, $p \in \overline S$.
+    \end{proof}
+
+    \begin{theorem} \label{properties}
         $S^c \in \mathcal{T} \iff S = \overline{S}$.
     \end{theorem}
     \begin{proof}
@@ -41,6 +79,28 @@
         ($\impliedby$)
         If $S = \overline{S}$, since $\overline{S}^c \in \mathcal{T}$, $S^c \in \mathcal{T}$. $\qed$
     \end{proof}
+
+    \begin{properties}
+        Let $E,F \in X$.
+        \begin{enumerate}
+            \item $E \subseteq F \to \overline E \subseteq \overline F$.
+            \item $\overline E \cup \overline F = \overline{E \cup F}$.
+            \item $\overline{E \cap F} \subseteq \overline E \cap \overline F$.
+        \end{enumerate}
+    \end{properties}
+    \begin{proof}
+        \begin{enumerate}
+            % TODO does this assume Hausdorff
+            \item Suppose $E \subseteq F$ and $p \in \overline{E}$. Then there exists $\left( x_{n} \right) \subseteq E$ such that $\lim x_{n} = p$.
+           Since $\left( x_{n} \right) \subseteq F$, $\lim x_{n} = p \in \overline{F}$. Thus, $\overline{E} \subseteq \overline{F}$.
+            \item $\left( \supseteq \right)$
+            $\overline E \cup \overline F$ is a \ex{ClosedSets}{closed set} containing $E \cup F$, meaning $\overline{E \cup F} \subseteq \overline E \cup \overline F$. \\
+            $\left( \subseteq \right)$
+            $E \subseteq E \cup F$, and $F \subseteq E \cup F$, so by 1. and basic logic, $\overline E \cup \overline F \subseteq \overline{E \cup F}$.
+            \item $E \cap F \subseteq E$ and $E \cap F \subseteq F$, so by 1. and basic logic, $\overline{E \cap F} \subseteq \overline{E} \cap \overline{F}$.
+        \end{enumerate}
+    \end{proof}
     
-    \footnotetext[1]{\ex{Neighbourhoods}{Neighbourhoods}}
+    \footnotetext[1]{\ex{LimitPoints}{Limit Points}}
+    \footnotetext[2]{\ex{Neighbourhoods}{Neighbourhoods}}
 \end{document}

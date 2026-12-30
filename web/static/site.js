@@ -4,10 +4,17 @@ if (matchMedia('(max-width: 55rem)').matches) menu.open = false
 document.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' })
 
 // Auto unfold
+// sidebar
 for (const group of document.querySelectorAll('li.group > details')) {
     const key = `group-${group.dataset['name']}`
     if (localStorage.getItem(key) === 'true') group.open = true
     group.addEventListener('toggle', _ => localStorage.setItem(key, group.open))
+}
+// proofs
+for (const proof of document.querySelectorAll('details.ltx_theorem_proof')) {
+    const key = `proof-${window.location.pathname.slice(1)}-${proof.id}`
+    if (localStorage.getItem(key) === 'true') proof.open = true
+    proof.addEventListener('toggle', _ => localStorage.setItem(key, proof.open))
 }
 
 // Filter the sidebar

@@ -272,8 +272,6 @@ svg a.note:hover {
 }
 .ltx_theorem_proof {
   border-color: transparent;
-}
-.ltx_theorem + .ltx_theorem_proof {
   margin-top: -0.6rem;
 
   & > .ltx_title {
