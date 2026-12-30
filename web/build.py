@@ -243,6 +243,7 @@ def tidy(note):
         title.decompose()
     else:
         note.title_html = html.escape(note.title)
+
     # The \phantom{} line that proofs opening with an align need on paper.
     for el in body.select(".ltx_phantom"):
         p = el.find_parent("p")
@@ -255,6 +256,14 @@ def tidy(note):
         li.attrs.pop("style", None)
         if li.find(class_="ltx_tag"):
             li.find(class_="ltx_tag").decompose()
+
+    # Foldable Proofs
+    for el in body.select("div.ltx_theorem_proof"):
+        title = el.select_one("p.ltx_title_theorem")
+        # name := tag name
+        title.name = "summary"
+        el.name = "details"
+
     # Footnotes: a numbered mark in the text, the note itself at the foot of the page.
     note.footnotes = []
     for el in body.select(".ltx_role_footnote"):
@@ -278,14 +287,17 @@ def tidy(note):
         if a["href"].startswith("#footnote"):  # \\footref
             a["href"] = a["href"].replace("#footnote", "#fn")
             a.wrap(soup.new_tag("sup", attrs={"class": "fnmark"}))
+
     # \\overline: a bar that stretches over its argument, not a fixed-width macron.
     for mo in body.select("mover > mo:last-child"):
         if mo.get_text() == "\u00af":
             mo.string, mo["stretchy"] = "\u203e", "true"
+
     # LaTeXML calls every note's images x1, x2, ...; put the note's name in front.
     for img in body.select("img[src]"):
         if (note.work / img["src"]).is_file():
             img["src"], img["alt"] = f"{note.path.stem}-{img['src']}", ""
+
     # Displayed maths gets a box of its own, so a wide formula scrolls instead of the page.
     for table in body.select(".ltx_eqn_table"):
         table.wrap(soup.new_tag("div", attrs={"class": "display"}))

@@ -275,9 +275,11 @@ svg a.note:hover {
 }
 .ltx_theorem + .ltx_theorem_proof {
   margin-top: -0.6rem;
-}
-.ltx_theorem_proof > .ltx_title {
-  color: var(--quiet);
+
+  & > .ltx_title {
+    color: var(--quiet);
+    list-style-position: outside;
+  }
 }
 .ltx_theorem > :last-child,
 .ltx_theorem > :last-child > :last-child {
