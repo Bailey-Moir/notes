@@ -1,0 +1,78 @@
+\documentclass{atomic}
+
+\title{Hausdorff Spaces}
+\newcommand{\breadcrumb}{Topology}
+
+\begin{document}
+    \pagestyle{plain} \currentdoc{note} \noindent
+    \drawing{hausdorff-space}
+    A \ex{TopologicalSpaces}{topological space} $\left( X,\mathcal{T} \right)$ is a \textit{Hausdorff space} iff every pair of distinct points have \ex{DisjointSets}{disjoint} \ex{Neighbourhoods}{neighbourhoods};
+    $$\forall p,q \in X, \left( p \ne q \to \exists A_{p} \in \mathcal{N}_{p},A_{q} \in \mathcal{N}_{q} : A_{p} \cap A_{q} = \emptyset \right)$$
+
+
+    \begin{theorem}[Unique Limits]
+        \ex{SequenceConvergence}{Limits} of \ex{Sequences}{sequences} in \textit{Hausdorff spaces} are unique.
+    \end{theorem}
+    \begin{proof}
+        Suppose a \ex{Sequences}{sequence} $\left( a_{n} \right)$ in a \ex{TopologicalSpace}{topological space} $\left( X,\mathcal{T} \right)$ \ex{SequenceConvergence}{converges} to both distinct $L$ and $M$. Thus, by definition,
+        $$\begin{array}{c}
+            \forall A_{L} \in \mathcal{N}_{L}, \exists N_{L} \in \N: \forall n \ge N_{L}, a_{n} \in A_{L}, \\
+            \forall A_{M} \in \mathcal{N}_{M}, \exists N_{M} \in \N: \forall n \ge N_{M}, a_{n} \in A_{M}. \\
+        \end{array}$$
+        Combining these gives that for any $A_{L}$ and $A_{M}$, for all $n \ge N = \text{max}\{ N_{L},N_{M} \}$, $a_{n} \in A_{L} \cap A_{M}$.
+        
+        Thus, any pair of \ex{Neighbourhoods}{neighbourhoods} of $L$ and $M$ must be non-\ex{DisjointSets}{disjoint}, meaning $\left( X,\mathcal{T} \right)$ is not a \textit{Hausdorff space}.
+        
+        Thus, the result is proven \ex{ProofByContraposition}{by contraposition}. $\qed$
+    \end{proof}
+
+
+    \begin{theorem}[Finite Sets are Closed]
+        Any finite \ex{Subsets}{subset} of a \textit{Hausdorff space} is \ex{Closed Sets}{closed}.
+    \end{theorem}
+    \begin{proof}
+        Suppose $S$ is a finite \ex{Subsets}{subset} of a \textit{Hausdorff space}.
+        
+        Let $p \notin S$. Then since this is a \textit{Hausdorff space}, for all $q \in S$, there exists $A_{q} \in \mathcal{N}_{p}$\footnotemark[1] such that $q \notin A_{q}$.
+        
+        Since \ex[open-sets]{TopologicalSpaces}{open sets} are closed under finite \ex{UnionsAndIntersections}{intersection},
+        $$ \bigcap_{q \in S} A_{q} \in \mathcal{T},$$
+        giving $S \cap \left( \bigcap \{ A_{q} : q \in S \} \in \mathcal{T} \right) = \emptyset$.
+        
+        Thus, by the \ex[characterisation]{Closures}{characterisation of closures}/\ex[characterisation]{Exteriors}{exteriors}, $p \notin \overline{S}$. This gives
+        \begin{align*}
+            &\forall p \in X, \left( p \notin S \to p \notin \overline{S} \right) \\
+            \implies \quad &\,\forall p \in X, \left( p \in \overline{S} \to p \in S \right) && \text{\ex{ConverseInverseAndContrapositive}{Contrapositive}} \\
+            \implies \quad &\,\overline{S} \subseteq S \\
+            \implies \quad &\, S = \overline{S} && \text{\ex{Closures}{$S \subseteq \overline{S}$}} \\
+            \implies \quad &\, S^c \in \mathcal{T}. \quad \qed \\
+        \end{align*}
+    \end{proof}
+
+
+    \begin{theorem}[Limit Points have Infinite Neighbours]
+        For a \textit{Hausdorff space} $\left( X,\mathcal{T} \right)$, if $p \in X$ is a \ex{LimitPoints}{limit point} of $S \subseteq X$, then every \ex{Neighbourhoods}{neighbourhood} of $p$ contains infinitely many points of $S$.
+    \end{theorem}
+    \begin{proof}
+        Let $p \in X$ be a \ex{LimitPoints}{limit point} of $S \subseteq X$ (where $\left( X,\mathcal{T} \right)$ is \textit{Hausdorff}).
+        
+        We are going to show for any $n \in \N$, one can find $n$ distinct points in $S$ such that there is a \ex{Neighbourhoods}{neighbourhood} of $p$ that contains none of them.
+        
+        \textbf{Base Case}\\
+        For $n = 0$, there are no restrictions, meaning all that is needed is a \ex{Neighbourhoods}{neighbourhood}, which can be given by $U_{0} = X$, which is \ex[open-sets]{TopologicalSpaces}{open} by \ex{TopologicalSpaces}{topology axioms}.
+        
+        \textbf{Induction Step}\\
+        Suppose $U_{n} \in \mathcal{N}_{p}$\footnotemark[1] such that there exists distinct $q_{0},\dots,q_{n-1} \in S\setminus U_{n}$.
+        
+        Since $p$ is a \ex{LimitPoints}{limit point} of $S$, there must exist a point $q_{n} \in S \cap U_{n}$ such that $p \ne q_{n}$.
+        Further, for all $k < n$, $q_{k} \ne q_{n}$, as $q_{n} \in U_{n}$ and $q_{k} \notin U_{n}$
+        
+        Since this is a \textit{Hausdorff space}, there must exist some $V_{n} \in \mathcal{N}_{p}$ such that $q_{n} \notin V_{n}$.
+        
+        Let $U_{n+1} = U_{n} \cap V_{n} \in \mathcal{N}_{p}$. This $U_{n}$ has none of $q_{0},\dots,q_{n-1}$ or $q_{n}$.
+        
+        Thus, there exists distinct $q_{0},\dots,q_{n} \in S\setminus U_{n+1}$.
+    \end{proof}
+
+    \footnotetext[1]{\ex[notation]{Neighbourhoods}{Neighbourhood Notation}}
+\end{document}

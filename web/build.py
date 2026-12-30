@@ -23,6 +23,7 @@ WEB = Path(__file__).resolve().parent
 VAULT = WEB.parent
 CACHE = WEB / ".cache"
 OUT = VAULT / "build/site"
+DRAWINGS = CACHE / "drawings"
 SITE_TITLE = "Bailey's Notes"
 
 SKIP_DIRS = {"build", "web"}
@@ -204,8 +205,12 @@ def latexml(note):
 
 
 def pdflatex(note):
+    drawings = [
+        png.stat().st_mtime for png in sorted(DRAWINGS.glob("*.png"))
+        if png.stem in note.src
+    ]
     note.pdf_work = work = CACHE / "pdfs" / digest(
-        note.url, note.src, (VAULT / "atomic.cls").read_text(),
+        *drawings, note.url, note.src, (VAULT / "atomic.cls").read_text(),
         (VAULT / "notation.tex").read_text(), shutil.which("pdflatex"))
     page, log = work / "note.pdf", work / "note.log"
     if not page.exists():
@@ -230,6 +235,22 @@ def pdflatex(note):
     if not page.exists():
         note.problems.append("PDFLaTeX produced no page: " +
                              " / ".join(lines[1:3]))
+
+
+def excali(in_file):
+    dest = DRAWINGS / f"{in_file.stem}.png"
+    if dest.exists() and dest.stat().st_mtime > in_file.stat().st_mtime:
+        return
+    DRAWINGS.mkdir(parents=True, exist_ok=True)
+    dest.unlink(missing_ok=True)
+
+    res = run([
+        "excalidraw", "render", "--transparent", "--padding", "0", "--scale",
+        "16", in_file, "--out", dest
+    ], DRAWINGS)
+
+    if not dest.exists():
+        print(f"{in_file.name}: {res.stderr.strip()}")
 
 
 # ---------------------------------------------------------------- tidy and link
@@ -325,6 +346,23 @@ def link(site, note, root):
                         "depth": f"{height / 2 - .25:.3f}em",
                         "voffset": f"{.25 - height / 2:.3f}em"
                     }))
+
+    for a in root.find_all("a", href=re.compile("^drawing:")):
+        name = unquote(a["href"]).removeprefix("drawing:")
+        png = DRAWINGS / f"{name}.png"
+        if not png.exists():
+            note.problems.append(f"no drawing called '{name}'")
+            continue
+        width = int.from_bytes(
+            png.read_bytes()[16:20])  # from the PNG's header
+        a.name, a.string = "img", ""
+        a.attrs = {
+            "class": "drawing",
+            "src": f"{root_url}drawings/{quote(name)}.png",
+            "width": width // 8,  # exported at 4 times its size
+            "alt": name.replace("-", " ")
+        }
+
     for a in root.find_all("a", href=re.compile("^note(ref)?:")):
         kind, _, target = unquote(a["href"]).partition(":")
         name, _, label = target.partition("/")
@@ -358,6 +396,8 @@ class Site:
             p for p in VAULT.rglob("*.tex")
             if not any(ancestors in SKIP_DIRS or ancestors.startswith(".")
                        for ancestors in p.relative_to(VAULT).parts[:-1]))
+        self.excalidraw_files = sorted(
+            (VAULT / "resources").rglob("*.excalidraw"))
         self.notes = [
             n for n in map(Note, files) if r"\documentclass{atomic}" in n.src
         ]
@@ -385,6 +425,7 @@ class Site:
 
     def build(self, live=False):
         with ThreadPoolExecutor(os.cpu_count()) as pool:
+            list(pool.map(excali, self.excalidraw_files))
             list(pool.map(latexml, self.notes))
             self.write_pdf_links()
             list(pool.map(pdflatex, self.notes))
@@ -393,9 +434,7 @@ class Site:
                 for n in self.notes
                 for code, _ in n.diagrams.values()
             }
-            list(pool.map(
-                draw,
-                codes))  # fills the cache; errors are reported per note below
+            list(pool.map(draw, codes))
         for n in self.notes:
             tidy(n)
             link(self, n, n.body)
@@ -446,7 +485,14 @@ class Site:
                 if image.suffix in {".png", ".jpg", ".jpeg", ".gif", ".svg"}:
                     copy(image,
                          (OUT / n.url).parent / f"{n.path.stem}-{image.name}")
+
         write("index.html", "index.html")
+
+        for drawing in self.excalidraw_files:
+            png = DRAWINGS / f"{drawing.stem}.png"
+            if png.exists():
+                copy(png, OUT / "drawings" / png.name)
+
         for f in (WEB / "static").rglob("*"):
             if not f.is_file():
                 continue
@@ -503,7 +549,8 @@ class Site:
 
 def snapshot():
     files = [
-        *VAULT.rglob("*.tex"), WEB / "atomic.cls.ltxml", VAULT / "atomic.cls",
+        *(VAULT / "resources").rglob("*.excalidraw"), *VAULT.rglob("*.tex"),
+        WEB / "atomic.cls.ltxml", VAULT / "atomic.cls",
         *(WEB / "templates").rglob("*"), *(WEB / "static").rglob("*")
     ]
     state = {}

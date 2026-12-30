@@ -4,6 +4,19 @@
   packages = with pkgs; [
     perlPackages.LaTeXML
     dart-sass
+    (excalidraw-cli.overrideAttrs (oldAttrs: {
+      version = "1.4.0";
+      src = fetchFromGitHub {
+        owner = "excalidraw";
+        repo = "cli";
+        rev = "a17ec1f9d1ad16004acd320cf81422f7138a4a36";
+        hash = "sha256-KedSpL8bxNcynfjSnWpipD82dLgMyH4Vciw1nEogZoE=";
+      };
+      pnpmDeps = oldAttrs.pnpmDeps.overrideAttrs (oldPnpm: {
+        outputHash = "sha256-h0BfcuMe+B95EKdHkb2oBRxZ9GzwDQtXWEwp/G1MoTA=";
+      });
+      doCheck = false;
+    }))
   ];
 
   languages.texlive = {
@@ -58,9 +71,8 @@
     }
   }/share/fonts";
 
-  # `devenv up` runs the live preview.
+  # devenv up
   processes.site.exec = "site serve";
-  # `site build` and `site serve`, inside the devenv shell.
   scripts.site.exec = ''exec python3 "$DEVENV_ROOT/web/build.py" "$@"'';
 
 }

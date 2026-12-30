@@ -28,11 +28,11 @@
         \end{align*}
         Since $S'$ \ex[closed]{LimitPoints}{is closed}, there also exists $B \in \mathcal{N}_{p}$ such that $B \subseteq S'^c$. Therefore, there exists
         $$\underbrace{A \cap B}_{\in \mathcal{T}} \subseteq S'^c \cap S^c,$$
-        meaning $\left( S' \cup S \right)^c \in \mathcal{T}$. $\quad\square_{1}$
+        meaning $\left( S' \cup S \right)^c \in \mathcal{T}$. $\quad\qed_{1}$
 
         Let $p \in S' \setminus S$. Then there exists a \ex{Sequences}{sequence} of distinct points $(x_{n}) \subseteq S$ that \ex{SequenceConvergence}{converges} to $p$.
         Thus, any \ex{ClosedSets}{closed set} containing $S$ must contain this limit $p$, as \ex{ClosedSetsContainLimitPoints}{closed sets contain their limits}.
-        Therefore, any \ex{ClosedSets}{closed set} containing $S$ must contain $S'$. Since $S \cup S'$ is also \ex{ClosedSets}{closed}, every \ex{ClosedSets}{closed set} must contain $S \cup S'$. Therefore, $S \cup S' = \overline S$. $\quad \square_{2}$
+        Therefore, any \ex{ClosedSets}{closed set} containing $S$ must contain $S'$. Since $S \cup S'$ is also \ex{ClosedSets}{closed}, every \ex{ClosedSets}{closed set} must contain $S \cup S'$. Therefore, $S \cup S' = \overline S$. $\quad \qed_{2}$
     \end{proof}
 
     \begin{itemize}
@@ -41,7 +41,8 @@
     \end{itemize}
 
     \begin{characterisation*} \label{characterisation}
-        $p \in \overline{S} \iff \forall A \in \mathcal{N}_p : S \cap A \ne \emptyset$\footnotemark[2].
+        $p \in \overline{S} \iff \forall A \in \mathcal{N}_p : S \cap A \ne \emptyset$\footnotemark[2]. \\
+        \textit{i.e. $\mathit{p \in \overline{S}}$ iff every \ex{Neighbourhoods}{neighbourhood} of $p$ meets $S$.}
     \end{characterisation*}
     \begin{proof}
         $\left( \implies \right)$ \textbf{\ex{ProofByContraposition}{Proof by Contraposition}} \\
@@ -54,7 +55,7 @@
         Thus, $\overline{S}^c$ satisfies $A$ in $\exists A \in \mathcal{N}_p : S \cap A = \emptyset$. $\qed$
     \end{proof}
 
-    \begin{characterisation*} \label{sequence-characterisation}
+    \begin{characterisation*}[by Sequences] \label{sequence-characterisation}
         In \ex{HausdorffSpaces}{Hausdorff spaces}, $p \in \overline{S} \iff  \exists \left( x_{n} \right) \subseteq S : \lim x_{n} = p$.
     \end{characterisation*}
     \begin{proof}

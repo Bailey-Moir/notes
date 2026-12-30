@@ -23,6 +23,8 @@ RawTeX(<<'EoTeX');
 % build.py swaps each tikzcd for one of these, then puts the drawn SVG here.
 \newcommand{\atomicdiagram}[1]{\href{diagram:#1}{diagram}}
 
+\newcommand{\drawing}[1]{\begin{center}\href{drawing:#1}{drawing}\end{center}}
+
 \input{notation.tex}
 EoTeX
 
