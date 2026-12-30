@@ -8,13 +8,14 @@
 <script src="{{ root }}static/site.js" defer></script>
 </head>
 <body{% if live %} data-live{% endif %}>
-{% macro branch(node) %}
+{% macro branch(node, path) %}
 <ul>
     {% for n in node.notes %}
     <li><a href="{{ root }}{{ n.link }}"{% if n.url == url %} aria-current="page"{% endif %}>{{ n.title }}</a></li>
     {% endfor %}
     {% for name, sub in node.groups.items() %}
-    <li class="group"><details data-name="{{ name }}"><summary>{{ name }}</summary>{{ branch(sub) }}</details></li>
+    {% set in_path = not (path is none) and path|first == name|lower|replace(" ", "-") %}
+    <li class="group"><details data-name="{{ name }}" {% if in_path %} open {% endif %}><summary>{{ name }}</summary>{{ branch(sub, path[1:] if in_path else none) }}</details></li>
     {% endfor %}
 </ul>
 {% endmacro %}
@@ -23,7 +24,7 @@
     <details class="menu" open>
         <summary>All notes</summary>
         <input type="search" id="filter" placeholder="Filter notes" aria-label="Filter notes">
-        {{ branch(tree) }}
+        {{ branch(tree, url.split("/")[:-1]) }}
     </details>
 </nav>
 <div>
