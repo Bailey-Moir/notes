@@ -1,3 +1,8 @@
+$measure: 50rem;
+$main-padding: 30px;
+$sidebar: 17rem;
+$root-scale: 1.125;
+
 @font-face {
   font-family: 'Inter';
   src: url(fonts/InterVariable.ttf);
@@ -34,7 +39,7 @@
   box-sizing: border-box;
 }
 html {
-  font-size: 112.5%;
+  font-size: 100% * $root-scale;
   scroll-padding-top: 1rem;
 }
 body {
@@ -43,12 +48,21 @@ body {
   color: var(--ink);
   font: 1rem/1.6 var(--text);
   display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr);
+  grid-template-columns: $sidebar minmax(0, 1fr);
 }
 math {
-  font-family: 'STIX Math', 'STIX Two Math', math;
-  font-size: 1.02em;
+  font-family: 'NewCM Math', math;
+
+  // Less specific, less priority than below
+  & {
+    font-size: 1.2em;
+  }
+
+  div.display & {
+    font-size: 1.3em;
+  }
 }
+
 h1,
 h2,
 h3,
@@ -136,28 +150,31 @@ input:focus-visible {
 }
 
 /* Page */
-div:has(> main) {
-  background-image: url('background.png');
-  background-color: light-dark(#ffba05, #ce9a10);
-  background-repeat: repeat;
-  background-position: center;
+@media (width >= calc($root-scale * ($sidebar + $measure) + 6 * $main-padding)) {
+  div:has(> main) {
+    background-image: url('background.png');
+    background-color: light-dark(#ffba05, #ce9a10);
+    background-repeat: repeat;
+    background-position: center;
+  }
+
+  main {
+    border-radius: 30px;
+    box-shadow: 5px 5px black;
+  }
 }
 
 main {
-  --main-padding: 30px;
-  margin: calc(2 * var(--main-padding)) auto;
-  padding: var(--main-padding);
-  max-width: calc(var(--measure) + 2 * var(--main-padding));
-  border-radius: 30px;
-  border-width: 2px;
-  border-color: black;
+  margin: calc(2 * $main-padding) auto;
+  padding: $main-padding;
+  max-width: calc($measure + 2 * $main-padding);
   background-color: var(--paper);
-  box-shadow: 5px 5px black;
 }
 
 main > * {
-  max-width: var(--measure);
+  max-width: $measure;
 }
+
 .crumbs {
   margin: 0 0 0.3rem;
   font: 0.8rem var(--ui);

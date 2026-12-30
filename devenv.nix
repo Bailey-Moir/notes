@@ -1,7 +1,10 @@
 { pkgs, ... }:
 
 {
-  packages = with pkgs; [ perlPackages.LaTeXML ];
+  packages = with pkgs; [
+    perlPackages.LaTeXML
+    dart-sass
+  ];
 
   languages.texlive = {
     enable = true;
@@ -36,6 +39,7 @@
     enable = true;
     package = pkgs.python3.withPackages (
       ps: with ps; [
+        ipython
         beautifulsoup4
         html5lib
         jinja2

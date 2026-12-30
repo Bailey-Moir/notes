@@ -18,10 +18,13 @@
 
 \RequirePackage{hyperref}
 \RequirePackage[capitalize,nameinlink,noabbrev]{cleveref}
+\definecolor{link}{HTML}{029286} % HTML is format
 \hypersetup{
     colorlinks = true,
-    citecolor = cyan,
-    urlcolor = red
+    citecolor = link,
+    urlcolor = link,
+    linkcolor = link,
+    filecolor = link,      
 }
 
 \RequirePackage{slashed}

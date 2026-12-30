@@ -1,6 +1,6 @@
 build/*
 build
-_site
+.sass-cache
 .devenv*
 web/.cache
 web/note-links.sty

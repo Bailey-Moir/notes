@@ -27,8 +27,8 @@ SITE_TITLE = "Bailey's Notes"
 
 SKIP_DIRS = {"build", "web"}
 SIZES = {
-    "small": .9,
-    "normalsize": 1,
+    "small": 1,
+    "normalsize": 1.5,
     "large": 2,
     "Large": 2.5,
     "LARGE": 2.8,
@@ -433,8 +433,23 @@ class Site:
                          (OUT / n.url).parent / f"{n.path.stem}-{image.name}")
         write("index.html", "index.html")
         for f in (WEB / "static").rglob("*"):
-            if f.is_file():
-                copy(f, OUT / "static" / f.relative_to(WEB / "static"))
+            if not f.is_file():
+                continue
+
+            if f.suffix == ".scss":
+                dest = OUT / "static" / f.relative_to(
+                    WEB / "static").with_suffix(".css")
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                run([
+                    "sass", "--no-source-map", "--style=expanded",
+                    str(f),
+                    str(dest)
+                ], WEB / ".cache")
+                written.add(dest)
+                continue
+
+            copy(f, OUT / "static" / f.relative_to(WEB / "static"))
+
         fonts = Path(os.environ.get("SITE_FONTS", "/nonexistent"))
         for name in ("NewCMMath-Regular.otf", "InterVariable.ttf",
                      "InterVariable-Italic.ttf"):
@@ -473,7 +488,7 @@ class Site:
 
 def snapshot():
     files = [
-        *VAULT.rglob("*.tex"), WEB / "atomic.cls.ltxml",
+        *VAULT.rglob("*.tex"), WEB / "atomic.cls.ltxml", VAULT / "atomic.cls",
         *(WEB / "templates").rglob("*"), *(WEB / "static").rglob("*")
     ]
     state = {}
