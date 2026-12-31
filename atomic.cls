@@ -34,7 +34,8 @@
 \RequirePackage{graphicx}
 \graphicspath{{content/resources/}}
 \newcommand{\drawing}[1]{
-    \begin{center}\includegraphics[scale=0.25]{web/.cache/drawings/#1.png}\end{center}
+    % 1 / 16
+    \begin{center}\includegraphics[scale=0.0625]{web/.cache/drawings/#1.png}\end{center}
 }
 
 % Links to other notes open the website. The site build writes web/note-links.sty,
