@@ -18,7 +18,7 @@
 
     \begin{characterisation*} \label{characterisation}
         $p \in \inte S \iff \exists A \in \mathcal{N}_p : A \subseteq S$\footnotemark[2], \\
-        \textit{i.e. $\mathit{p \in \inte S}$ iff $\mathit{p}$ has a \ex{Neighbourhoods}{neighbourhood} contained in $\mathit{S}$}
+        \textit{i.e. $p \in \inte S$ iff $p$ has a \ex{Neighbourhoods}{neighbourhood} contained in $S$}
     \end{characterisation*}
     \begin{proof}
         \begin{align*}
@@ -38,6 +38,18 @@
         If $S = \inte S \in \mathcal{T}$, $S \in \mathcal{T}$. \qed
     \end{proof}
 
+    \begin{characterisation*}[of \ex[open-sets]{TopologicalSpaces}{Open Sets}] \label{open-characterisation}
+        $S \in \mathcal{T} \iff \forall p \in S, \exists A \in \mathcal{N}_p : A \subseteq S$\footnotemark[2], \\
+        \textit{i.e. $S \in \mathcal{T}$ iff everyone point has a \ex{Neighbourhoods}{neighbourhood} contained in $S$}.
+    \end{characterisation*}
+    \begin{proof}
+        \begin{align*}
+            S \in \mathcal{T} &\iff S = \inte S && \text{\hyperref[open-equivalence]{Open equivalence thm.}} \\
+            &\iff S \subseteq \inte S && \inte S \subseteq S \\
+            &\iff \forall p \in S, p \in \inte S \\
+            &\iff \forall p \in S, \exists A \in \mathcal{N}_p \!\text{\footnotemark[2]} : A \subseteq S && \text{\hyperref[characterisation]{Characterisation of interiors}} \\
+        \end{align*}
+    \end{proof}
 
     \begin{properties}
         Let $E,F \in X$.

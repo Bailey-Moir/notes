@@ -42,7 +42,7 @@
 
     \begin{characterisation*} \label{characterisation}
         $p \in \overline{S} \iff \forall A \in \mathcal{N}_p : S \cap A \ne \emptyset$\footnotemark[2]. \\
-        \textit{i.e. $\mathit{p \in \overline{S}}$ iff every \ex{Neighbourhoods}{neighbourhood} of $p$ meets $S$.}
+        \textit{i.e. $p \in \overline{S}$ iff every \ex{Neighbourhoods}{neighbourhood} of $p$ meets $S$.}
     \end{characterisation*}
     \begin{proof}
         $\left( \implies \right)$ \textbf{\ex{ProofByContraposition}{Proof by Contraposition}} \\
@@ -79,6 +79,19 @@
 
         ($\impliedby$)
         If $S = \overline{S}$, since $\overline{S}^c \in \mathcal{T}$, $S^c \in \mathcal{T}$. \qed
+    \end{proof}
+
+    \begin{characterisation*}[of \ex{ClosedSets}{Closed Sets}] \label{open-characterisation}
+        $S^c \in \mathcal{T} \iff \forall p \in X, \left( \forall A \in \mathcal{N}_p \!\text{\footnotemark[2]} : S \cap A \ne \emptyset \right) \rightarrow p \in S$ \\
+        \textit{i.e. $S^c \in \mathcal{T}$ iff every point that has its neighourhoods intersect $S$ is in $S$}.
+    \end{characterisation*}
+    \begin{proof}
+        \begin{align*}
+            S^c \in \mathcal{T} &\iff S = \overline S && \text{\hyperref[closed-equivalence]{Closed equivalence thm.}} \\
+            &\iff \overline{S} \subseteq S && S \subseteq \overline S \\
+            &\iff \forall p \in \overline{S}, p \in S \\
+            &\iff \forall p \in X, \left( \forall A \in \mathcal{N}_p \!\text{\footnotemark[2]} : S \cap A \ne \emptyset \right) \rightarrow p \in S  && \text{\hyperref[characterisation]{Characterisation of closures}} \\
+        \end{align*}
     \end{proof}
 
     \begin{properties} \label{properties}

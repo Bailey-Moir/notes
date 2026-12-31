@@ -1,0 +1,41 @@
+\documentclass{atomic}
+
+\title{Limit Points}
+\newcommand{\breadcrumb}{Topology $>$ Convergence}
+
+\begin{document}
+    \pagestyle{plain} \currentdoc{note} \noindent
+
+    A point $p \in X$ is a \textit{limit point} of $S \subseteq X$ iff every \ex{Neighbourhoods}{neighbourhood} of $p$ contains a point of $S$ other than $p$ itself; iff
+    $$ \forall A \in \mathcal{N}_{p}, S \cap A \not\subseteq \{ p \} $$
+
+    \begin{remark} \label{punctured-neighbourhoods}
+        This can be described in terms of \textbf{punctured \ex{Neighbourhoods}{neighbourhoods}} ($\left\{ A \setminus \{ p \} : A \in \mathcal{T}, p \in A \right\}$):
+
+        A point $p \in X$ is a \textit{limit point} of $S \subseteq X$ iff every \textbf{punctured \ex{Neighbourhoods}{neighbourhood}} of $p$ intersects $S$; iff
+        $$ \forall A \in \mathcal{N}_{p}, S \cap \left(A \setminus \{ p \} \right) \ne \emptyset $$
+
+    \end{remark}
+
+    \begin{notation*} \label{notation}
+        We denote the set of \textit{limit points} of $S \subseteq X$ as $S'$.
+    \end{notation*}
+
+    \begin{theorem}[Closed] \label{closed}
+        In \ex{HausdorffSpaces}{Hausdorff spaces}, $S'$ is \ex{ClosedSets}{closed}
+    \end{theorem}
+    \begin{proof}
+        Let $p \in S'^c$, meaning there exists $A \in \mathcal{N}_{p}$ such that
+        $$ S \cap (A \setminus \{  p \}) = \emptyset. $$
+        Note $A \setminus \{ p \} = A \cap \{ p \}^c \in \mathcal{T}$ (\ex[finite-sets-closed]{HausdorffSpaces}{finite sets are closed in Hausdorff spaces}).
+        
+        Let $q \in A \setminus \{ p \}$. Then there exists $B \in \mathcal{N}_{q}$ such that $B \subseteq A \setminus \{ p \}$.
+        Thus, $S \cap B = \emptyset$, meaning $q \notin S'$. Since $q$ is arbitrary,
+        \begin{align*}
+            A \setminus \{ p \} &\subseteq S'^c \\
+            A = \{ p \} \cup \left( A \setminus \{ p \} \right) &\subseteq S'^c && p \in S'^c.
+        \end{align*}
+        Thus, $S'^c$ is \ex[open-sets]{TopologicalSpaces}{open} by \ex[characterisation]{Interiors}{the characterisation of interiors} and its \ex[open-equivalence]{Interiors}{open equivalence theorem}, and thus $S'$ is \ex{ClosedSets}{closed} by definition. \qed
+    \end{proof}
+
+\end{document}
