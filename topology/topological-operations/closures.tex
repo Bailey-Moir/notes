@@ -55,20 +55,20 @@
         Thus, $\overline{S}^c$ satisfies $A$ in $\exists A \in \mathcal{N}_p : S \cap A = \emptyset$. \qed
     \end{proof}
 
-    \begin{characterisation*}[by Sequences] \label{sequence-characterisation}
-        In \ex{HausdorffSpaces}{Hausdorff spaces}, $p \in \overline{S} \iff  \exists \left( x_{n} \right) \subseteq S : \lim x_{n} = p$.
-    \end{characterisation*}
-    \begin{proof}
-        $\left( \implies \right)$
-        Let $p \in \overline S = S \cup S'$\footnotemark[1], given in line \eqref{ScupS'}.
-
-        Suppose $p \in S$. Then the \ex{Sequences}{sequence} $x_{n} = p \in S$ \ex{SequenceConvergence}{converges} to $p$.
-
-        Suppose $p$ is a \ex{LimitPoints}{limit point} of $S$. By \ex[distinct-sequence]{LimitPoints}{this theorem}, this gives that there is a \ex{Sequences}{sequence} in $S$ that \ex{SequenceConvergence}{converges} to $p$.
-
-        $\left( \impliedby \right)$
-        Since \ex[hausdorff]{ClosedSetContainLimitPoints}{closed sets contain their limits}, if there exists $\left( x_{n} \right) \subseteq S \subseteq \overline S$ that converges to $p \in X$, $p \in \overline S$.
-    \end{proof}
+    % \begin{characterisation*}[by Sequences] \label{sequence-characterisation}
+    %     In \ex{HausdorffSpaces}{Hausdorff spaces}, $p \in \overline{S} \iff  \exists \left( x_{n} \right) \subseteq S : \lim x_{n} = p$.
+    % \end{characterisation*}
+    % \begin{proof}
+    %     $\left( \implies \right)$
+    %     Let $p \in \overline S = S \cup S'$\footnotemark[1], given in line \eqref{ScupS'}.
+    %
+    %     Suppose $p \in S$. Then the \ex{Sequences}{sequence} $x_{n} = p \in S$ \ex{SequenceConvergence}{converges} to $p$.
+    %
+    %     Suppose $p$ is a \ex{LimitPoints}{limit point} of $S$. By \ex[distinct-sequence]{LimitPoints}{this theorem}, this gives that there is a \ex{Sequences}{sequence} in $S$ that \ex{SequenceConvergence}{converges} to $p$.
+    %
+    %     $\left( \impliedby \right)$
+    %     Since \ex[hausdorff]{ClosedSetContainLimitPoints}{closed sets contain their limits}, if there exists $\left( x_{n} \right) \subseteq S \subseteq \overline S$ that converges to $p \in X$, $p \in \overline S$.
+    % \end{proof}
 
     \begin{theorem}[Closed Equivalence] \label{closed-equivalence}
         $S^c \in \mathcal{T} \iff S = \overline{S}$.
